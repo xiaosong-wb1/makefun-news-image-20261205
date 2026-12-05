@@ -1,0 +1,356 @@
+<!doctype html>
+<!-- The Continental Dispatch -- Saturday 5 December 2026 -- news-image-20261205 -->
+<!-- Local-only render: no network fetches, no external fonts, no libraries. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Continental Dispatch — Saturday 5 December 2026</title>
+<style>
+  /* ---- page frame ------------------------------------------------------ */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; overflow: hidden; }
+  body {
+    font-family: Georgia, "Times New Roman", "DejaVu Serif", serif;
+    background: #f6f1e5;
+    color: #1e1b16;
+  }
+  .sheet {
+    position: relative;
+    width: 1024px;
+    height: 1024px;
+    overflow: hidden;
+    padding: 18px 22px 0;
+    background:
+      linear-gradient(180deg, #f8f3e8 0%, #f4eee0 100%);
+  }
+
+  /* ---- masthead -------------------------------------------------------- */
+  .mh { text-align: center; border-bottom: 3px double #1e1b16; padding-bottom: 6px; }
+  .mh .kicker {
+    font-family: Verdana, "DejaVu Sans", sans-serif;
+    font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+    color: #a31621; margin-bottom: 2px;
+  }
+  .mh h1 { font-size: 34px; letter-spacing: 1px; font-weight: 700; }
+  .mh .date {
+    font-size: 21px; font-weight: 700; margin-top: 1px; letter-spacing: 0.5px;
+  }
+  .mh .tag {
+    font-family: Verdana, "DejaVu Sans", sans-serif;
+    font-size: 9px; color: #4c463c; margin-top: 3px; letter-spacing: 1px;
+  }
+
+  /* ---- stat strip ------------------------------------------------------ */
+  .strip { display: flex; gap: 8px; margin: 8px 0 6px; }
+  .strip .cell {
+    flex: 1; border: 1px solid #b7ad99; background: #efe8d7;
+    padding: 4px 6px 3px; text-align: center;
+  }
+  .strip .big {
+    font-size: 17px; font-weight: 700; color: #a31621; line-height: 1.05;
+  }
+  .strip .what {
+    font-family: Verdana, "DejaVu Sans", sans-serif;
+    font-size: 8px; color: #4c463c; margin-top: 1px; letter-spacing: 0.3px;
+  }
+
+  /* ---- leads with SVG art ---------------------------------------------- */
+  .leads { display: flex; gap: 10px; margin-bottom: 7px; }
+  .lead { flex: 1; border-top: 2px solid #1e1b16; padding-top: 5px; }
+  .lead h2 { font-size: 14.5px; line-height: 1.15; margin-bottom: 3px; }
+  .lead p { font-size: 10px; line-height: 1.3; color: #2c2820; }
+  .lead .src {
+    font-family: Verdana, "DejaVu Sans", sans-serif;
+    font-size: 8px; color: #6d6355; margin-top: 2px; text-transform: uppercase;
+  }
+  .art { display: block; margin: 0 0 4px; }
+
+  /* ---- briefing grid ---------------------------------------------------- */
+  .h-rule { border: 0; border-top: 1px solid #1e1b16; margin: 6px 0 5px; }
+  .desk {
+    font-family: Verdana, "DejaVu Sans", sans-serif;
+    font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .briefs { column-count: 2; column-gap: 16px; column-rule: 1px solid #b7ad99; }
+  .brief { break-inside: avoid; font-size: 9.5px; line-height: 1.28; margin-bottom: 3px; }
+  .brief b.place {
+    font-family: Verdana, "DejaVu Sans", sans-serif;
+    font-size: 8.5px; text-transform: uppercase; letter-spacing: 0.5px;
+    color: #a31621; margin-right: 3px;
+  }
+  .brief .who { color: #6d6355; font-size: 8px; }
+
+  /* ---- timeline --------------------------------------------------------- */
+  .clock { display: flex; gap: 6px; margin: 6px 0; }
+  .clock .slot {
+    flex: 1; border-left: 2px solid #a31621; padding-left: 4px;
+    font-size: 8.5px; line-height: 1.25;
+  }
+  .clock .utc {
+    font-family: Verdana, "DejaVu Sans", sans-serif;
+    font-weight: 700; font-size: 9px; color: #a31621;
+  }
+
+  /* ---- in brief + date check -------------------------------------------- */
+  .lowzone { display: flex; gap: 10px; }
+  .inbrief { flex: 1.35; }
+  .inbrief ul { list-style: none; }
+  .inbrief li { font-size: 9px; line-height: 1.3; margin-bottom: 2px; }
+  .inbrief li::before { content: "▸ "; color: #a31621; }
+  .inbrief .via { color: #6d6355; font-size: 7.5px; }
+
+  .datecheck {
+    flex: 1; border: 2px solid #a31621; padding: 5px 7px; background: #fdeceb;
+  }
+  .datecheck h3 {
+    font-family: Verdana, "DejaVu Sans", sans-serif;
+    font-size: 10px; color: #a31621; text-transform: uppercase; letter-spacing: 1px;
+    margin-bottom: 3px;
+  }
+  .datecheck p.note { font-size: 8px; color: #4c463c; margin-bottom: 3px; line-height: 1.25; }
+  .datecheck ul { list-style: none; }
+  .datecheck li { font-size: 8.5px; line-height: 1.3; margin-bottom: 1.5px; color: #3a241f; }
+  .datecheck li::before { content: "✕ "; color: #a31621; font-weight: 700; }
+
+  /* ---- footer ------------------------------------------------------------ */
+  .foot {
+    position: absolute; left: 22px; right: 22px; bottom: 8px;
+    border-top: 1px solid #1e1b16; padding-top: 3px;
+    font-family: Verdana, "DejaVu Sans", sans-serif;
+    font-size: 7.5px; color: #4c463c; letter-spacing: 0.3px;
+  }
+
+  /* ---- audit block (hidden; build.sh reads it) --------------------------- */
+  #audit { display: none; white-space: pre; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <!-- masthead -->
+  <header class="mh">
+    <div class="kicker">World Report · No. 7 in the Continental series</div>
+    <h1>THE CONTINENTAL DISPATCH</h1>
+    <div class="date">SATURDAY 5 DECEMBER 2026</div>
+    <div class="tag">Every story on this page was first reported or occurred on 5 December 2026 (UTC) — sources footnoted below</div>
+  </header>
+
+  <!-- stat strip -->
+  <div class="strip">
+    <div class="cell"><div class="big">26</div><div class="what">dead in Fujian tunnel fire</div></div>
+    <div class="cell"><div class="big">~30</div><div class="what">hostages seized at Reko Diq mine</div></div>
+    <div class="cell"><div class="big">260+</div><div class="what">"don't know / recall" in Nvidia testimony</div></div>
+    <div class="cell"><div class="big">4,000</div><div class="what">flooded out in Gaza's 12 camps</div></div>
+    <div class="cell"><div class="big">1.14M</div><div class="what">Gambians voting for president</div></div>
+    <div class="cell"><div class="big">22.53s</div><div class="what">Australian teen's 200m record</div></div>
+  </div>
+
+  <!-- leads -->
+  <div class="leads">
+    <div class="lead">
+      <svg class="art" width="100%" height="118" viewBox="0 0 320 118">
+        <rect width="320" height="118" fill="#1d3a52"/>
+        <rect y="78" width="320" height="40" fill="#17304a"/>
+        <path d="M0 82 L60 76 L130 84 L210 74 L320 80 L320 118 L0 118 Z" fill="#122741"/>
+        <circle cx="238" cy="66" r="7" fill="none" stroke="#f4b942" stroke-width="2"/>
+        <circle cx="238" cy="66" r="2" fill="#f4b942"/>
+        <path d="M60 40 L96 34 L112 40 L92 46 Z" fill="#c8d4e0"/>
+        <path d="M112 40 L128 36 L120 46 Z" fill="#8fa3b5"/>
+        <path d="M96 34 L110 22 L118 24 L106 36 Z" fill="#c8d4e0"/>
+        <path d="M40 58 Q100 50 238 62" stroke="#f4b942" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
+        <text x="12" y="16" fill="#f4b942" font-family="Verdana" font-size="9" font-weight="bold">US F-16 DOWN NEAR HORMUZ</text>
+        <text x="12" y="110" fill="#f6f1e5" font-family="Verdana" font-size="8">Pilot plucked from sea by uncrewed boat — CENTCOM</text>
+      </svg>
+      <h2>US F-16 falls near Strait of Hormuz; pilot rescued by uncrewed boat</h2>
+      <p> CENTCOM says the aviator ejected off Oman's coast, was picked up by an uncrewed surface vessel within the hour and is in good shape; enemy fire versus mechanical fault remains under investigation.</p>
+      <div class="src">Al Jazeera · Reuters / AP · 02:14 GMT</div>
+    </div>
+    <div class="lead">
+      <svg class="art" width="100%" height="118" viewBox="0 0 320 118">
+        <rect width="320" height="118" fill="#2b2430"/>
+        <rect y="70" width="320" height="48" fill="#1b1620"/>
+        <rect x="20" y="52" width="26" height="66" fill="#3a3142"/>
+        <rect x="52" y="38" width="22" height="80" fill="#453a4f"/>
+        <rect x="80" y="60" width="30" height="58" fill="#332b3c"/>
+        <rect x="230" y="46" width="26" height="72" fill="#453a4f"/>
+        <rect x="262" y="58" width="24" height="60" fill="#3a3142"/>
+        <path d="M40 8 Q120 30 150 62" stroke="#e2634e" stroke-width="2" fill="none"/>
+        <circle cx="150" cy="62" r="4" fill="#e2634e"/>
+        <g fill="#e2634e" font-family="Verdana" font-size="7" font-weight="bold">
+          <text x="168" y="20">BALLISTIC MISSILES ON KYIV</text>
+        </g>
+        <text x="12" y="110" fill="#f6f1e5" font-family="Verdana" font-size="8">2 killed, 11+ hurt; residents trapped on east bank — mayor Klitschko</text>
+      </svg>
+      <h2>Russian ballistic missiles hit Kyiv: two dead, more than eleven hurt</h2>
+      <p>Two residents died and at least eleven were wounded, two of them 16-year-olds; the mayor says people are trapped at two sites on the Dnipro's east bank.</p>
+      <div class="src">Al Jazeera · Reuters · 05:28 GMT</div>
+    </div>
+    <div class="lead">
+      <svg class="art" width="100%" height="118" viewBox="0 0 320 118">
+        <rect width="320" height="118" fill="#12210f"/>
+        <rect x="128" y="30" width="64" height="64" fill="#1c3320" stroke="#7fd08a" stroke-width="2"/>
+        <rect x="140" y="42" width="40" height="40" fill="#0d180b"/>
+        <g stroke="#7fd08a" stroke-width="2">
+          <line x1="144" y1="30" x2="144" y2="18"/><line x1="160" y1="30" x2="160" y2="18"/><line x1="176" y1="30" x2="176" y2="18"/>
+          <line x1="144" y1="94" x2="144" y2="106"/><line x1="160" y1="94" x2="160" y2="106"/><line x1="176" y1="94" x2="176" y2="106"/>
+          <line x1="128" y1="46" x2="116" y2="46"/><line x1="128" y1="62" x2="116" y2="62"/><line x1="128" y1="78" x2="116" y2="78"/>
+          <line x1="192" y1="46" x2="204" y2="46"/><line x1="192" y1="62" x2="204" y2="62"/><line x1="192" y1="78" x2="204" y2="78"/>
+        </g>
+        <path d="M36 96 L64 78 L92 86 L120 62" stroke="#e2634e" stroke-width="3" fill="none"/>
+        <text x="36" y="24" fill="#7fd08a" font-family="Verdana" font-size="9" font-weight="bold">NVDA UNDER THE LIGHTS</text>
+        <text x="14" y="110" fill="#f6f1e5" font-family="Verdana" font-size="8">"I don't know" x122, "I do not recall" x138; material weaknesses filed</text>
+      </svg>
+      <h2>Nvidia CEO's closed-door testimony: "I don't know" said 122 times</h2>
+      <p> The 250-page transcript is out as the chipmaker tells the SEC its controls have "material weaknesses" and misses the 10-Q deadline; House chairs call it wilful blindness.</p>
+      <div class="src">Al Jazeera · AFP / AP · 5 Dec 2026</div>
+    </div>
+  </div>
+
+  <!-- desk briefs -->
+  <hr class="h-rule">
+  <div class="desk">World in brief — 5 December 2026</div>
+  <div class="briefs">
+    <div class="brief"><b class="place">China</b>Truck fire in Fujian's Jikeng tunnel kills 26, several burned cars trapped. <span class="who">AJ/AFP</span></div>
+    <div class="brief"><b class="place">Japan</b>Honda picks 49-year-old Shikama as president; first annual loss since 1957 listing. <span class="who">Kyodo</span></div>
+    <div class="brief"><b class="place">Koreas</b>Trump on Kim meeting: "We'll be meeting. Yeah" after Kim's China summit. <span class="who">Korea Herald</span></div>
+    <div class="brief"><b class="place">India</b>Flat blast near Guruvayur temple kills three siblings, PNG lines suspected. <span class="who">The Hindu</span></div>
+    <div class="brief"><b class="place">Pakistan</b>BLF fighters seize ~30 miners at Barrick's Reko Diq camp, 2+ Australians held. <span class="who">AJ/AFP</span></div>
+    <div class="brief"><b class="place">Gambia</b>Presidential vote today: 1.14m registered, Barrow seeks a third term. <span class="who">AJ</span></div>
+    <div class="brief"><b class="place">Yemen–Saudi</b>Houthis fire on Riyadh for a third straight night; 1 missile, 1 drone downed. <span class="who">AJ</span></div>
+    <div class="brief"><b class="place">Lebanon</b>Large blast rocks the south overnight as army–Hezbollah tension grows. <span class="who">AJ</span></div>
+    <div class="brief"><b class="place">Gaza</b>Storm floods 12 shelter camps, about 4,000 displaced residents hit. <span class="who">AJ</span></div>
+    <div class="brief"><b class="place">Israel–Gaza</b>Rights groups urge probe into suspected looting of Gaza property. <span class="who">AJ</span></div>
+    <div class="brief"><b class="place">Europe</b>UK, NATO and EU press Russia to start peace talks on Ukraine "urgently". <span class="who">DW</span></div>
+    <div class="brief"><b class="place">USA</b>Waltz, now UN ambassador, named White House press secretary from Jan 1. <span class="who">Guardian</span></div>
+    <div class="brief"><b class="place">USA</b>ICE officer shoots and wounds a man in San Antonio, Texas. <span class="who">AJ</span></div>
+    <div class="brief"><b class="place">Cuba–Canada</b>Canadian pilot flies ultralight over Havana, drops leaflets, beef jerky. <span class="who">Guardian</span></div>
+    <div class="brief"><b class="place">USA</b>Trump order renames San Bernardino forest for John Wayne, peak too. <span class="who">Guardian</span></div>
+    <div class="brief"><b class="place">Snooker</b>Three Chinese players reach UK Championship semis, a first; Trump beats O'Sullivan 6-4. <span class="who">Guardian</span></div>
+    <div class="brief"><b class="place">Australia</b>Ehioghae, 18, runs 200m in 22.53s for a national junior record. <span class="who">Guardian</span></div>
+    <div class="brief"><b class="place">EPL</b>Chelsea host Liverpool at Stamford Bridge; United, in the drop zone, face Coventry. <span class="who">AJ</span></div>
+  </div>
+
+  <!-- UTC timeline -->
+  <div class="clock">
+    <div class="slot"><span class="utc">00:46</span><br>Three Chinese cueists reach UK snooker semis (Gdn)</div>
+    <div class="slot"><span class="utc">01:37</span><br>Trump renames Californian forest for John Wayne (Gdn)</div>
+    <div class="slot"><span class="utc">02:14</span><br>F-16 down near Hormuz, pilot safe (AJ)</div>
+    <div class="slot"><span class="utc">03:10</span><br>~30 seized at Barrick mine, Pakistan (AJ)</div>
+    <div class="slot"><span class="utc">04:12</span><br>Honda names 49-year-old Shikama president (Kyodo 13:12 JST)</div>
+    <div class="slot"><span class="utc">04:42</span><br>Tunnel fire on Fujian expressway kills 26 (AJ)</div>
+    <div class="slot"><span class="utc">05:44</span><br>Waltz picked as press secretary (Gdn)</div>
+    <div class="slot"><span class="utc">06:33</span><br>Canadian pilot's leaflet run over Havana (Gdn)</div>
+  </div>
+  <!-- in brief + date check -->
+  <div class="lowzone">
+    <div class="inbrief">
+      <div class="desk">Also today</div>
+      <ul>
+        <li>200+ vehicles stuck near Atal Tunnel after snow; roads shut. <span class="via">The Hindu</span></li>
+        <li>India's winter session set for 21–30 December. <span class="via">The Hindu</span></li>
+        <li>Delhi wakes to "very poor" air, AQI 315 at 9am. <span class="via">The Hindu</span></li>
+        <li>Japan JMA warns of 80–150mm rain, gusts into Monday. <span class="via">Kyodo</span></li>
+        <li>Bitcoin under $50,000, touching $48,234. <span class="via">The Hindu</span></li>
+        <li>Dangote eyes Egypt for a third mega-refinery. <span class="via">Premium Times</span></li>
+        <li>Malaysia, Singapore plan joint economic zone as US curbs bite. <span class="via">SCMP</span></li>
+        <li>Panama's president threatens a harder line toward Beijing. <span class="via">DW</span></li>
+        <li>Nigeria's Tinubu orders ministries to act on "orange economy" plan. <span class="via">Premium Times</span></li>
+        <li>ICC hears witness tying Duterte to Davao death squads. <span class="via">AJ</span></li>
+      </ul>
+    </div>
+  <!-- date check -->
+  <div class="datecheck">
+    <h3>Date check — not this day</h3>
+    <p class="note">Big stories of Friday 4 December 2026 (T-1), deliberately kept OFF this front page so the day stays honest:</p>
+    <ul>
+      <li>US payrolls shed 6,000 jobs, jobless 4.0% (Guardian)</li>
+      <li>FTSE 100 breaks 11,000 points for the first time (Guardian)</li>
+      <li>Ex-adviser Bolton jailed 6 months (Al Jazeera)</li>
+      <li>Democrats lock in 260 House seats (Al Jazeera)</li>
+      <li>TSMC adds $100bn in Arizona, Trump digs first soil (Al Jazeera)</li>
+      <li>Venezuela's González returns from exile (Guardian)</li>
+      <li>Fire at Sarov nuclear centre kills 5 (Al Jazeera)</li>
+      <li>23 migrants die off Tunisia (Al Jazeera)</li>
+      <li>Chess WCh game 9 drawn; Sindarov leads (Guardian)</li>
+    </ul>
+  </div>
+  </div>
+
+  <div class="foot">Compiled from Al Jazeera, The Guardian, Kyodo News, Korea Herald, The Hindu, DW, Premium Times, SCMP (wires: Reuters, AP, AFP) — reports published or first filed on Saturday 5 December 2026 · all times UTC · drawn locally, no photographs</div>
+</div>
+<pre id="audit"></pre>
+<script>
+  // Layout audit: walks block-level leaves, records anything that spills
+  // outside the 1024x1024 sheet or overlaps a sibling leaf. build.sh reads
+  // the JSON this leaves in #audit and fails the build when either list is
+  // non-empty.
+  (function () {
+    var TOL = 0.5;
+    var sheet = document.querySelector(".sheet");
+    var sheetBox = sheet.getBoundingClientRect();
+    var overflow = [];
+    var overlaps = [];
+
+    function label(el) {
+      var cls = (el.getAttribute && el.getAttribute("class")) || "";
+      return el.tagName.toLowerCase() + (cls ? "." + cls.split(" ")[0] : "");
+    }
+
+    function isLeaf(el) {
+      var cs = getComputedStyle(el);
+      if (cs.display === "none") return false;
+      if (el.namespaceURI && el.namespaceURI.indexOf("svg") >= 0) return false; // svg internals: drawn by design
+      var kids = el.children;
+      if (kids.length === 0) return el.textContent.trim().length > 0;
+      // treat flex/grid/text containers with no block children as leaves
+      for (var i = 0; i < kids.length; i++) {
+        var kd = getComputedStyle(kids[i]).display;
+        if (kd === "block" || kd === "flex" || kd === "grid" || kd === "list-item") return false;
+      }
+      return true;
+    }
+
+    function leaves(root) {
+      var found = [];
+      var walk = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT);
+      var node = walk.currentNode;
+      while (node) {
+        if (node.id !== "audit" && node.tagName !== "SCRIPT" && node.tagName !== "PRE" &&
+            node.namespaceURI && node.namespaceURI.indexOf("svg") < 0 && isLeaf(node)) found.push(node);
+        node = walk.nextNode();
+      }
+      return found;
+    }
+
+    var items = leaves(sheet).map(function (el) {
+      return { el: el, box: el.getBoundingClientRect() };
+    });
+
+    items.forEach(function (it) {
+      var b = it.box;
+      if (b.width === 0 && b.height === 0) return;
+      if (b.right > sheetBox.right + TOL || b.bottom > sheetBox.bottom + TOL ||
+          b.left < sheetBox.left - TOL || b.top < sheetBox.top - TOL) {
+        overflow.push(label(it.el) + "|" + Math.round(b.bottom));
+      }
+    });
+
+    for (var i = 0; i < items.length; i++) {
+      for (var j = i + 1; j < items.length; j++) {
+        var a = items[i].box, b = items[j].box;
+        // one nested inside the other is fine; siblings must not cross
+        if (items[i].el.contains(items[j].el) || items[j].el.contains(items[i].el)) continue;
+        var x = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+        var y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (x > TOL && y > TOL) {
+          overlaps.push(label(items[i].el) + "~" + label(items[j].el));
+        }
+      }
+    }
+
+    document.getElementById("audit").textContent =
+      JSON.stringify({ overflow: overflow.slice(0, 12), overlaps: overlaps.slice(0, 12) });
+  })();
+</script>
+</body>
+</html>
